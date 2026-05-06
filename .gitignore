@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+build/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.xdv
+*.synctex.gz

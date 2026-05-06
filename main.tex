@@ -1,0 +1,1557 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+
+\usepackage[margin=2.05cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+
+\definecolor{TitleBlue}{HTML}{1F4E79}
+\definecolor{RuleGray}{HTML}{D9E2EC}
+\definecolor{TableHead}{HTML}{EEF4FA}
+
+\geometry{margin=2.05cm}
+\linespread{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.16em}
+\setlength{\arrayrulewidth}{0.35pt}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{数据与算法复习提纲}
+\rhead{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\ctexset{
+  section={format=\Large\bfseries\centering\color{TitleBlue},beforeskip=1.4em,afterskip=0.85em},
+  subsection={format=\large\bfseries\color{TitleBlue},beforeskip=0.9em,afterskip=0.35em}
+}
+
+\newcommand{\lecture}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\topic}[1]{\par\vspace{0.35em}\noindent\textbf{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\bigO}[1]{\ensuremath{O(#1)}}
+\renewcommand{\labelenumi}{\arabic{enumi}、}
+\renewcommand{\labelitemi}{\textemdash}
+\renewcommand{\labelitemii}{\textemdash}
+\renewcommand{\labelitemiii}{\textemdash}
+\newenvironment{numlist}{\begin{enumerate}\setlength{\itemsep}{0.18em}\setlength{\parsep}{0.05em}\setlength{\topsep}{0.3em}}{\end{enumerate}}
+\newenvironment{dashlist}{\begin{itemize}\setlength{\itemsep}{0.12em}\setlength{\parsep}{0.05em}\setlength{\topsep}{0.15em}}{\end{itemize}}
+\newenvironment{subdashlist}{\begin{itemize}\setlength{\itemsep}{0.08em}\setlength{\parsep}{0.03em}\setlength{\topsep}{0.08em}}{\end{itemize}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\title{\bfseries\color{TitleBlue} 数据与算法复习提纲}
+\author{By Johnny Lee\_lbh24@mails.tsinghua.edu.cn}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\lecture{Lecture 1 概述}
+\begin{numlist}
+  \item 算法的特征：有穷性、确定性、可行性、输入、输出。
+  \item 算法的评价：正确性、可读性、健壮性、高效率。
+\end{numlist}
+
+\lecture{Lecture 2 二元关系、抽象数据类型、线性表}
+\begin{numlist}
+  \item 二元关系是描述数据之间关系的算法，数据之间的联系分为三种，分别是一对一的联系（如线性结构）、一对多的联系（如树结构）、多对多的联系（如图结构）。
+  \item 集合的笛卡尔积 $M\times N$ 中每个元素都是一个二元组，称为有序对或序偶，不满足交换律。$M\times N$ 的任意一个子集 $R\subset M\times N$，称为 $M$ 到 $N$ 的一个二元关系。
+  \item 在实际应用的大多数情况下，两个集合是相同的，称 $R$ 是集合 $M$ 上的一个二元关系。
+  \begin{dashlist}
+    \item 自反性：对于每个 $a\in M$，有 $(a,a)\in R$。
+    \item 反自反性：对于每个 $a\in M$，有 $(a,a)\notin R$。
+    \item 对称性：当 $(a,b)\in R$ 时，必有 $(b,a)\in R$。
+    \item 反对称性：如果 $(a,b)\in R$，则 $(b,a)\notin R$。or 当 $(a,b)\in R$ 且 $(b,a)\in R$ 时，则 $a=b$。
+    \item 传递性：当 $(a,b)\in R$ 且 $(b,c)\in R$ 时，必有 $(a,c)\in R$。
+  \end{dashlist}
+  \item 特殊的二元关系
+  \begin{dashlist}
+    \item 等价关系：满足自反性，对称性和传递性，则称这个关系为等价关系。例如实数集合上相等的关系、集合的相等关系等。
+    \item 偏序关系：满足自反性，反对称性和传递性，则称这个关系为等价关系。例如实数集合上小于等于的关系、集合的包含关系。
+    \item 拟序关系（严格偏序关系）：满足反自反性，反对称性和传递性，则称这个关系为拟序关系。例如实数集合上小于的关系，集合真包含关系。
+    \item 全序关系：设 $R$ 是集合 $M$ 上的一个偏序关系，如果 $M$ 中任意两个元素 $a$，$b$ 都是可比的，也就是说或者有 $(a,b)\in R$ 成立，或者有 $(b,a)\in R$ 成立，则称 $R$ 是集合 $M$ 上的全序关系。
+  \end{dashlist}
+  \item 数据逻辑结构的要素：（1）数据元素的集合；（2）集合上的二元关系。
+  \item 抽象数据类型：有逻辑结构的数据（数据集合+二元关系）以及定义在此数据上的一组操作的总称。
+  \item 线性表的存储包括顺序存储和链式存储。
+
+  线性表的顺序存储：在存储器中用一串地址连续的存储单元存储线性表的数据元素，得到顺序表。
+
+  线性表的链式存储：逻辑上相邻的数据元素在存储地址上不需要相邻，依靠指针将逻辑上相邻的数据元素连接起来，每个数据元素包含数据和指针。
+  \item 插入和删除元素：
+  \begin{dashlist}
+    \item 顺序表中，在表中插入或删除一个元素平均大约移动一半的元素，时间复杂度为 \bigO{n}。
+    \item 链表中，首先需要定位节点的位置，以“先继承、再求新”的原则插入或删除，注意删除后要销毁防止内存泄漏，双向链表同理。
+  \end{dashlist}
+  \item 顺序表和链表总结
+  \begin{dashlist}
+    \item 顺序表
+
+    特点：用一组地址连续的存储单元依次存储线性表的数据元素。
+
+    优点：可按“位序”快速访问。
+
+    缺点：插入、删除操作需要移动表中的数据元素；要事先确定表长。
+    \item 链表
+
+    特点：用一组“任意”的存储单元（附加指针）存储表中的数据元素。
+
+    优点：插入、删除操作无需移动表中的数据元素；空间利用率高。
+
+    缺点：不能按“位序”快速访问。
+  \end{dashlist}
+  \item 顺序表和链表基本操作时间复杂度：
+\end{numlist}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{L{4.2cm}Y C{1.7cm} C{2.0cm}}
+\toprule
+\rowcolor{TableHead} 基本操作 & 功能 & 顺序表 & 单向链表 \\
+\midrule
+\code{InitList(\&L)} & 构造/初始化 & \bigO{1} & \bigO{1} \\
+\code{DestroyList(\&L)} & 销毁 & \bigO{1} & \bigO{n} \\
+\code{IsEmpty(L)} & 判空 & \bigO{1} & \bigO{1} \\
+\code{ListLength(L)} & 求长度 & \bigO{1} & \bigO{n} \\
+\code{GetElem(L, i, \&e)} & 按位序取元素 & \bigO{1} & \bigO{n} \\
+\code{LocateElem(L, e, compare())} & 定位元素 & \bigO{n} & \bigO{n} \\
+\code{PriorElem(L, cur\_e, \&pre\_e)} & 求前驱 & \bigO{n} & \bigO{n} \\
+\code{NextElem(L, cur\_e, \&next\_e)} & 求后继 & \bigO{n} & \bigO{n} \\
+\code{ListInsert(\&L, i, e)} & 按位序插入 & \bigO{n} & \bigO{n} \\
+\code{ListDelete(\&L, i, \&e)} & 按位序删除 & \bigO{n} & \bigO{n} \\
+\code{ClearList(\&L)} & 清空 & \bigO{1} & \bigO{n} \\
+\code{ListTraverse(L, visit())} & 遍历 & \bigO{n} & \bigO{n} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\lecture{Lecture 3 栈、递归、队列}
+\begin{numlist}
+  \item 栈
+  \begin{dashlist}
+    \item 栈的概念：只允许在一端进行插入和删除操作；先进后出，后进先出。
+  \end{dashlist}
+  \item 顺序栈
+  \begin{dashlist}
+    \item 时间复杂度：进栈和出栈的时间复杂度是 \bigO{1}，如果栈元素是简单数据类型，则构造和销毁函数也是 \bigO{1} 的。
+    \item 空间复杂度：顺序栈的长度在构造时根据问题需求确定；空间利用效率通常较低。
+  \end{dashlist}
+  \item 链式栈
+  \begin{dashlist}
+    \item 时间复杂度：进栈和出栈的计算复杂度是 \bigO{1}；建立和销毁的计算复杂度是 \bigO{n}。
+    \item 空间复杂度：一般不会产生溢出；空间利用率高。
+  \end{dashlist}
+  \item 栈的应用
+  \begin{dashlist}
+    \item 括号匹配：逢左括号进栈，右括号出栈，结束后检查栈是否为空。
+    \item 进制转换：逐次取余，依次入栈，依次出栈，得到结果。
+    \item 算数表达式求值（后缀表达式）：自左向右扫描后缀表达式，遇到操作数进栈，遇到操作符两操作数出栈进行运算，结果进栈。最终栈顶元素是后缀表达式求值的结果。
+  \end{dashlist}
+  \item 队列
+  \begin{dashlist}
+    \item 队列的概念：限定在表的一端进行插入，而在另一端进行删除的线性结构；先进先出。
+  \end{dashlist}
+  \item 顺序队列
+  \begin{dashlist}
+    \item 入队时队尾指针进一：$rear=rear+1$
+    \item 出队时队头指针进一：$front=front+1$
+    \item 反复进行入队、出队，队列中数据会自左向右移动，左侧存储单元不能再使用。
+  \end{dashlist}
+  \item 循环队列
+  \begin{dashlist}
+    \item 入队：$rear=(rear+1)\% n$
+    \item 出队：$front=(front+1)\% n$
+    \item 队列中数据元素个数为：$(rear-front+n)\% n$
+    \item 区分队列是空是满的方法：设置一个空位；设置一个标志；设置维护队列长度变量。
+  \end{dashlist}
+  \item 链式队列
+  \begin{dashlist}
+    \item 链式队列的概念：队头在链表头，队尾在链表尾，只在头尾操作的链表。
+    \item 入队操作：在链表尾部新加入一个节点，并把队尾指针指向这个新节点。
+    \item 出队操作：取出当前队头指针指向的链表节点，并将队头指针指向后继节点。
+    \item 队空条件：$front=NULL$。
+  \end{dashlist}
+\end{numlist}
+
+\lecture{Lecture 4 优先级队列、串、串匹配}
+\begin{numlist}
+  \item 优先级队列：给队列中每个元素都增加一个代表其优先级的权值，根据权值访问优先级最高的元素。
+  \item 优先级队列的实现方式
+  \begin{dashlist}
+    \item 基于无序顺序表实现：
+    \begin{subdashlist}
+      \item 执行入队操作时间复杂度为 \bigO{1}。<不关心待插入元素的优先级，直接放入队尾>
+      \item 访问队列中元素时间复杂度为 \bigO{N}<需要遍历队列中所有的元素>
+      \item 改变队列中元素优先级时间复杂度为 \bigO{1}。
+      \item 执行出队操作时间复杂度为 \bigO{N}。<找到具有最高权值的元素并删除，移位保持顺序存储>
+    \end{subdashlist}
+    \item 基于有序顺序表实现（按照优先级从高到低顺序排列）：
+    \begin{subdashlist}
+      \item 执行入队操作时间复杂度为 \bigO{N}。<需要把新元素根据优先级插入队列合适位置上>
+      \item 访问最高优先级元素时间复杂度为 \bigO{1}。
+      \item 执行出队操作时间复杂度为 \bigO{N}。<有序顺序表按照优先级从高到低顺序排列，需要考虑移位>
+      \item 改变队列中元素优先级时间复杂度位 \bigO{N}。
+    \end{subdashlist}
+    \item 基于无序链表实现：
+    \begin{subdashlist}
+      \item 执行入队操作时间复杂度 \bigO{1}。
+      \item 访问最高优先级元素时间复杂度为 \bigO{N}。
+      \item 执行出队操作时间复杂度为 \bigO{N}。<采用 $q$ 指向待删除前序节点>
+      \item 改变队列中某个元素优先级时间复杂度为 \bigO{1}。<若已知要修改的节点指针>
+    \end{subdashlist}
+    \item 基于有序链表实现：
+    \begin{subdashlist}
+      \item 执行入队操作的时间复杂度为 \bigO{N}。<先找到合适的插入位置>
+      \item 访问最高优先级元素时间复杂度为 \bigO{1}。
+      \item 执行出队操作的时间复杂度为 \bigO{1}。<有序链表第一个元素优先级最高>
+      \item 改变队列中某个元素优先级时间复杂度为 \bigO{N}。
+    \end{subdashlist}
+    \item 实现方法比较：
+  \end{dashlist}
+\end{numlist}
+
+\begin{center}\small
+\begin{tabularx}{0.92\textwidth}{L{2.6cm}YYYY}
+\toprule
+\rowcolor{TableHead} & 插入 & 查找最高优先级元素 & 删除 & 修改优先级 \\
+\midrule
+无序顺序表 & \bigO{1} & \bigO{N} & \bigO{N} & \bigO{1} \\
+有序顺序表 & \bigO{N} & \bigO{1} & \bigO{N} & \bigO{N} \\
+无序链表 & \bigO{1} & \bigO{N} & \bigO{N} & \bigO{1} \\
+有序链表 & \bigO{N} & \bigO{1} & \bigO{1} & \bigO{N} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{numlist}
+  \setcounter{enumi}{2}
+  \item 串的存储方式
+  \begin{dashlist}
+    \item 顺序存储：顺序存储在一个指定大小的存储区域，预先分配了固定大小的存储区域，串的序列长度超过指定区域大小时，必须截断。
+    \item 变长顺序存储：C 语言中用‘\textbackslash0’作为字符串的终结符，避免了截断，提高了空间利用率。
+    \item 链式存储：与单链表类似，一个节点可以存储多个字符，一个节点存储的字符个数称为节点大小。
+  \end{dashlist}
+  \item 字符串的模式匹配：
+  \begin{dashlist}
+    \item 蛮力法：假设目标串 $T$ 的长度为 $n$，模式串 $P$ 的长度为 $m$，蛮力法最坏情况下时间复杂度为 \bigO{mn}。
+    \item *KMP 算法
+    \begin{subdashlist}
+      \item Next 函数：如果模式串 $P$ 在 $j$ 位置出现失配，则下次从模式串 $P$ 的 $Next[j-1]$ 位置开始比较，即下一次比较 $P[Next[j-1]]$。
+      \item Next 函数的生成：
+      \begin{subdashlist}
+        \item 初始化 $N[0]=0$。
+        \item 设置前项指针 $i=1$，后项指针 $j=0$。
+        \item 若匹配，$N[i]=j+1$，$i++$ 以比较下一项。
+        \item 若不匹配，$j=N[j-1]$，继续匹配，直到 $j=0$，$i++$ 以比较下一项。
+        \item 直到 $i=m$，Next 函数完成。
+      \end{subdashlist}
+      \item KMP 算法时间复杂度分析：
+      \begin{subdashlist}
+        \item while 循环不会超过 $2n$ 次，Next 函数 while 循环不会超过 $2m$ 次。
+        \item 所以 KMP 算法时间复杂度为 \bigO{m+n}。
+      \end{subdashlist}
+    \end{subdashlist}
+  \end{dashlist}
+\end{numlist}
+
+\lecture{Lecture 5 树、二叉树（一）}
+\begin{numlist}
+  \item 树的定义：树是一种具有一对多分枝关系的层级结构。
+  \item 树的特点：
+  \begin{dashlist}
+    \item 树中的结点是分层次的。
+    \item 在一棵非空树中，有且仅有一个没有直接前驱的结点。
+    \item 除根节点外，其余每个结点有且仅有唯一的直接前驱。
+    \item 树中的所有结点可以有 $\ge 0$ 的直接后继。
+    \item 除根结点外，其余结点都有唯一的路径连接到根结点。
+  \end{dashlist}
+  \item 树的性质
+  \begin{dashlist}
+    \item 性质1：树中的节点数目等于所有结点度数和加 1。
+    \item 性质2：若 $k$ 叉树的层级从 1 开始，第 $i$ 层上至多有 $k^{i-1}$ 个结点。
+    \item 性质3：深度为 $h$ 的 $k$ 叉树至多有 $\dfrac{k^h-1}{k-1}$ 个结点。
+    \item 性质4：有 $n$ 个结点的 $k$ 叉树最小深度为 $\left\lceil \log_k\bigl(n\times(k-1)+1\bigr)\right\rceil$。
+  \end{dashlist}
+  \item 二叉树的性质
+  \begin{dashlist}
+    \item 性质5：若二叉树有 $n_0$ 个叶子结点，$n_2$ 个二度结点，则 $n_0=n_2+1$。
+    \item 性质6：若二叉树的层次从 1 开始，则第 $i$ 层最多有 $2^{i-1}$ 个结点。
+    \item 性质7：深度为 $h$ 的二叉树最多有 $2^h-1$ 个结点。
+    \item 性质8：具有 $n$ 个结点的完全二叉树深度为 $\left\lceil\log_2(n+1)\right\rceil$。
+    \item 性质9：对 $n$ 个结点的完全二叉树自顶向下，自左向右进行 0 至 $n-1$ 的编号，则对二叉树中任意一个编号为 $i$ 的节点：
+    \begin{subdashlist}
+      \item 若 $i=0$，根结点，无双亲，否则结点 $\left\lfloor\dfrac{i-1}{2}\right\rfloor$ 为其双亲结点。
+      \item 若 $2i+1>n$，则该结点无左孩子；否则，结点 $2i+1$ 为其左孩子。
+      \item 若 $2i+2>n$，则该结点无右孩子；否则，结点 $2i+2$ 为其右孩子。
+      \item 若 $i$ 为非零偶数，则其左兄弟为 $i-1$ 结点；
+      \item 若 $i$ 为不大于 $n-2$ 的奇数，则右兄弟结点为 $i+1$，否则无右兄弟。
+      \item 结点 $i$ 在 $\left\lceil\log_2(i+1)\right\rceil$ 层。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 二叉树的顺序存储和链式存储
+  \begin{dashlist}
+    \item 顺序存储：将一个一般二叉树看作一个完全二叉树，结点按层次从上到下，每层从左到右依次存入一维数组中。顺序存储适合完全二叉树，对于一般二叉树，空间效率很低。
+    \item 链式存储：
+    \begin{subdashlist}
+      \item 二叉链表：数据域、指针域（包括存放左子树和右子树的指针）
+      \item 三叉链表：数据域、指针域（包括左子树、右子树、父亲结点的指针）
+    \end{subdashlist}
+  \end{dashlist}
+  \item 二叉树的递归遍历
+  \begin{dashlist}
+    \item 前序遍历 V-L-R
+    \item 中序遍历 L-V-R
+    \item 后序遍历 L-R-V
+  \end{dashlist}
+  \item 二叉树的非递归前序遍历
+  \begin{dashlist}
+    \item 建立一个栈，按照遍历规则从根结点出发对二叉树进行遍历。
+    \item 逐层把未访问结点或路径压入栈中。
+    \item 当从各层返回时，退出栈顶结点或路径，访问栈顶结点或按其指示的路径继续遍历。
+  \end{dashlist}
+  \item 二叉树的层序遍历
+  \begin{dashlist}
+    \item 根结点、左子树结点、右子树结点依次入队。
+    \item 根节点出队，队首结点左子树、右子树依次入队。
+    \item 若遇到叶子结点只执行出队操作，直至队列空，遍历完成。
+  \end{dashlist}
+  \item 二叉树的建立
+  \begin{dashlist}
+    \item 同时给定前（后）序序列和中序序列可唯一确定一棵二叉树。
+    \item 同时给定前序序列和后续序列不能唯一确定一棵二叉树。
+  \end{dashlist}
+\end{numlist}
+
+\lecture{Lecture 6 树、二叉树（二）}
+\begin{numlist}
+  \item 二叉搜索树
+  \begin{dashlist}
+    \item 性质：（对于非空二叉搜索树）
+    \begin{subdashlist}
+      \item 每个结点有一个关键字（key）
+      \item 任意结点关键字大于等于该结点左子树中所有结点关键字。
+      \item 任意结点关键字小于等于该结点右子树中所有结点关键字。
+      \item 中序遍历二叉搜索树可以得到一个有序序列。
+    \end{subdashlist}
+    \item 查找：二叉搜索树查找算法得的时间复杂度与树的形态有关，查找次数不超过其深度。
+    \begin{subdashlist}
+      \item 理想平衡树：\bigO{\log N}
+      \item 单支树：\bigO{N}
+      \item 平均：\bigO{\log N}
+    \end{subdashlist}
+  \end{dashlist}
+  \item 霍夫曼树（最优二叉树）
+  \begin{dashlist}
+    \item 定义：在所有路径长度相同的二叉树中，WPL（加权长度之和）最小的树称为霍夫曼树（最优二叉树）。
+    \item 构造：
+    \begin{subdashlist}
+      \item 根据给定的 $n$ 个权值构造 $n$ 棵只有根节点的二叉树。
+      \item 在其中选取根节点权值为最小的两棵二叉树，分别作为左、右子树构造一棵新的二叉树，并置这棵新的二叉树根节点的权值为其左右子树根节点权值之和。
+      \item 删去原来的两棵树，加入刚生成的新树。
+      \item 重复以上两步，直至只剩下一棵树为止。
+    \end{subdashlist}
+    \item 应用：最优编码问题（霍夫曼编码满足前缀编码的性质，因此可以唯一译码）
+  \end{dashlist}
+  \item 堆
+  \begin{dashlist}
+    \item 最大（小）堆：堆中任一结点的值都小（大）于其父结点的值的完全二叉树。
+    \item 自顶向下堆化
+    \begin{subdashlist}
+      \item 作用：对于最大堆，如果某个结点的值小于其某个子节点（向下看发现问题），可以采用自顶向下堆化修复。
+      \item 步骤：
+      \begin{subdashlist}
+        \item 计算当前结点两个子结点中较大者。
+        \item 比较，如果满足堆的性质则终止；否则交换较大结点和父节点。
+        \item 取交换后结点为当前结点，重复以上步骤直到满足最大堆的性质。
+      \end{subdashlist}
+      \item 复杂度：最坏情况为 \bigO{h}，$h$ 为堆的高度；本地操作，基本不需要辅助空间。
+    \end{subdashlist}
+    \item 自底向上堆化
+    \begin{subdashlist}
+      \item 作用：对于最大堆，如果某个节点的值大于其父节点（向上看发现问题），可以采用自底向上堆化修复。
+      \item 步骤：
+      \begin{subdashlist}
+        \item 找到当前结点的父结点。
+        \item 比较，如果满足堆的性质则终止，否则与其父结点交换。
+        \item 取交换后的节点为当前结点，重复以上步骤直到满足最大堆的性质。
+      \end{subdashlist}
+      \item 复杂度：最坏情况为 \bigO{h}，$h$ 为堆的高度；本地操作，基本不需要辅助空间。
+    \end{subdashlist}
+    \item 堆的构造
+    \begin{subdashlist}
+      \item 自顶向下的堆构造：向堆尾插入新节点，自底向上堆化操作构造堆；时间复杂度小于 \bigO{n\log n}。
+      \item 自底向上的堆构造：后序遍历堆的非叶子结点，分别对其做自顶向下堆化；时间复杂度为 \bigO{n}，是线性复杂度的。
+    \end{subdashlist}
+    \item 堆的删除：将堆顶结点删除，堆尾结点放到堆顶，自顶向下堆化修复堆。
+    \item 堆的插入：将新结点加入堆尾，自底向上堆化修复堆。
+  \end{dashlist}
+\end{numlist}
+
+\lecture{Lecture 7 图（一）}
+\begin{numlist}
+  \item 图的存储结构
+  \begin{dashlist}
+    \item 邻接矩阵：
+    \begin{subdashlist}
+      \item 行表示边的起点，列表示边的终点，元素为布尔值；与边的数目无关，适用于表示稠密图。
+      \item 无向图的邻接矩阵是对称的，有向图的邻接矩阵可能是不对称的。
+      \item 邻接矩阵中矩阵元素改为边的权值，不存在的边设为无穷，可以表示带权图。
+      \item 典型时间复杂度：
+      \begin{subdashlist}
+        \item 边插入操作：\bigO{1}。
+        \item 边删除操作：\bigO{1}。
+        \item 判边存在操作：\bigO{1}。
+        \item 访问图中某个顶点所有邻接顶点：\bigO{n}。
+        \item 依次访问所有顶点的所有邻接顶点：\bigO{n^2}。
+      \end{subdashlist}
+    \end{subdashlist}
+    \item 邻接表：
+    \begin{subdashlist}
+      \item 每个链表头结点为图的顶点，同一个顶点发出的边链接在同一个链表中，链表的各个结点表示图中存在从单链表头结点到某个邻接顶点的一条边；适用于表示稀疏图。
+      \item 对于有向图，其邻接表表示需要 $(n+e)$ 个链表节点；对于无向图，其邻接表表示需要 $(n+2e)$ 个链表节点。
+      \item 典型时间复杂度：
+      \begin{subdashlist}
+        \item 边插入操作：\bigO{1}。
+        \item 边删除操作：\bigO{n}。
+        \item 判边存在操作：\bigO{n}。
+        \item 访问图中某个顶点所有邻接顶点：\bigO{n}。
+        \item 依次访问所有顶点的所有邻接顶点：\bigO{n+e}。（有向图）
+      \end{subdashlist}
+    \end{subdashlist}
+  \end{dashlist}
+  \item 图的遍历
+  \begin{dashlist}
+    \item 深度优先遍历（DFS）
+    \begin{subdashlist}
+      \item 步骤：
+      \begin{subdashlist}
+        \item 访问图中某一起始顶点；
+        \item 由 $v$ 出发，访问它的任一邻接顶点；
+        \item 从该顶点出发，访问与其邻接但未访问过的顶点；
+        \item 重复上个步骤，直到所有邻接顶点都被访问过为止；
+        \item 退回一步，到前一次访问过的顶点，若有其他没有访问过的邻接顶点，则访问此结点。
+        \item 重复上述过程，直到连通图中所有顶点都被访问。
+      \end{subdashlist}
+      \item 复杂度：
+      \begin{subdashlist}
+        \item 邻接表：时间复杂度 \bigO{n+2e}；空间复杂度 \bigO{n}。
+        \item 邻接矩阵：时间复杂度 \bigO{n^2}；空间复杂度 \bigO{n}。
+      \end{subdashlist}
+    \end{subdashlist}
+    \item 广度优先遍历（BFS）
+    \begin{subdashlist}
+      \item 步骤：
+      \begin{subdashlist}
+        \item 访问遍历的起始顶点；
+        \item 从该顶点出发，依次访问其各个未曾访问过的邻接顶点；
+        \item 然后顺序访问这些顶点的所有还没访问过的邻接顶点；
+        \item 直到图中所有顶点被访问到为止。
+      \end{subdashlist}
+      \item 复杂度：
+      \begin{subdashlist}
+        \item 邻接表：时间复杂度 \bigO{n+2e}。
+        \item 邻接矩阵：时间复杂度 \bigO{n^2}。
+      \end{subdashlist}
+    \end{subdashlist}
+  \end{dashlist}
+  \item 图遍历的应用
+  \begin{dashlist}
+    \item 求简单路径：从顶点出发做深度优先遍历，如果某个顶点所有邻接顶点都被访问过，仍未到达目标顶点，则将该顶点从路径中删除，这样到达目标顶点后，就可以得到一条简单路径。
+    \item 求无权图最短路径：从顶点出发做广度优先搜索，实现中被访问过的顶点仍保留在队列中，从而可以回溯得到路径。
+  \end{dashlist}
+  \item 最小生成树的构造算法
+  \begin{dashlist}
+    \item Prim 算法：寻找连接 MST 和非 MST 两部分的最短边并加入。（稠密图）
+    \begin{subdashlist}
+      \item 程序实现思路：建立数组记录 MST 与非 MST 间的距离，每次加入新顶点和边更新辅助数组。
+      \item 时间复杂度：\bigO{n^2}。（逐个加入 $n$ 个顶点，每个顶点加入后更新数组并找出最小距离）
+    \end{subdashlist}
+    \item Kruskal 算法：选择最小权值边逐个加入，同时确保不成环。（稀疏图）
+    \begin{subdashlist}
+      \item 程序实现思路：维护一个联通关系的等价类集合，新增边的顶点如果不在集合里则并入集合。
+      \item 时间复杂度：对边排序采用高级排序方法，时间复杂度可达到 \bigO{e\log e}，新增边检查是否构成环时间复杂度 \bigO{n}，总时间复杂度为 \bigO{e\log e}。
+    \end{subdashlist}
+  \end{dashlist}
+\end{numlist}
+
+\lecture{Lecture 8 图（二）、查找}
+\begin{numlist}
+  \item 单源最短路径—Dijkstra 算法
+  \begin{dashlist}
+    \item 步骤：
+    \begin{subdashlist}
+      \item 沿源点发出边进行扩展，更新源点到不属于 SPT 中各顶点的最短距离；
+      \item 找出不属于 SPT 中距源点最近的顶点，将该顶点加入 SPT；
+      \item 沿该顶点发出的边更新源点到不属于 SPT 中各顶点的距离；
+      \item 重复以上两个步骤，集合不断扩大，直至所有点加入 SPT。
+    \end{subdashlist}
+    \item 时间复杂度为 \bigO{n^2}，适用于稠密图。
+  \end{dashlist}
+  \item 全源最短路径—Floyd 算法（动态规划思想）
+  \begin{dashlist}
+    \item 步骤：
+    \begin{subdashlist}
+      \item 初始化 $n\times n$ 的矩阵 $D_0$（即邻接矩阵），为图的边值矩阵；
+      \item 按照下面公式进行迭代：
+      \[
+        D_k[i][j]=\min\{D_{k-1}[i][j],\ D_{k-1}[i][k]+D_{k-1}[k][j]\},\quad k=1,\ldots,n-1.
+      \]
+      \item $D_k[i][j]$ 为从顶点 $i$ 到 $j$，只经过编号小于等于 $k$ 的顶点的最短路径长度；
+      \item $n$ 次迭代后得到全源最短路径矩阵。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 线性查找表
+  \begin{dashlist}
+    \item 顺序查找
+    \begin{subdashlist}
+      \item 平均查找长度为 $(N+1)/2$。
+      \item 对于长度为 $N$ 的无序表，查找失败需要 $N$ 次比较；对于长度为 $N$ 的有序表，查找失败需要 $N/2$ 次查找。
+    \end{subdashlist}
+    \item 折半查找（使用采用中序遍历的二叉树描述）
+    \begin{subdashlist}
+      \item 二叉树的深度是折半查找需要的比较次数。
+      \item 折半查找需要的比较次数不会超过 $\lfloor\log_2 n\rfloor+1$，平均查找长度 \bigO{\log_2 n}。
+    \end{subdashlist}
+  \end{dashlist}
+\end{numlist}
+
+\begin{center}\small
+\begin{tabularx}{0.86\textwidth}{L{3.2cm}YYY}
+\toprule
+\rowcolor{TableHead} 数据结构 & 查找 & 插入 & 删除 \\
+\midrule
+无序顺序表 & \bigO{n} & \bigO{1} & \bigO{n} \\
+无序线性链表 & \bigO{n} & \bigO{1} & \bigO{n} \\
+有序顺序表 & \bigO{\log_2 n} & \bigO{n} & \bigO{n} \\
+有序线性链表 & \bigO{n} & \bigO{n} & \bigO{n} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{numlist}
+  \setcounter{enumi}{3}
+  \item 二叉搜索树
+  \begin{dashlist}
+    \item 二叉搜索树任意结点关键字大于等于该节点左子树所有结点的关键字，小于等于该结点右子树中所有结点的关键字。
+    \item 对二叉搜索树中序遍历可以得到一个有序序列。
+    \item 二叉搜索树与线性查找表的比较
+  \end{dashlist}
+\end{numlist}
+
+\begin{center}\scriptsize
+\begin{tabularx}{\textwidth}{L{2.8cm}YYYY}
+\toprule
+\rowcolor{TableHead} 数据结构 & 平均情况-查找 & 平均情况-插入 & 最坏情况-查找 & 最坏情况-插入 \\
+\midrule
+无序顺序表 & \bigO{n} & \bigO{1} & \bigO{n} & \bigO{1} \\
+无序线性链表 & \bigO{n} & \bigO{1} & \bigO{n} & \bigO{1} \\
+有序顺序表 & \bigO{\log_2 n} & \bigO{n} & \bigO{\log_2 n} & \bigO{n} \\
+有序线性链表 & \bigO{n} & \bigO{n} & \bigO{n} & \bigO{n} \\
+二叉搜索树 & \bigO{\log_2 n} & \bigO{\log_2 n} & \bigO{n} & \bigO{n} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{numlist}
+  \setcounter{enumi}{4}
+  \item 静态索引查找：确定索引函数，将具有相同性质的结点归并到同一子表中。
+  \begin{dashlist}
+    \item 顺序存储：索引表和子表均为顺序表
+    \begin{subdashlist}
+      \item 索引结点包括信息域、指针域。
+      \item 先算出并查找索引项，再查子表。
+    \end{subdashlist}
+    \item 链接存储：索引表为顺序表，子表为链表。
+    \begin{subdashlist}
+      \item 索引结点包括信息域和指针域。
+      \item 插入和删除不需要移动表中元素。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 散列方法
+  \begin{dashlist}
+    \item 散列函数的构造原则：简单、必须包含全部关键字、值域必须在 $0\sim m-1$ 之间、应近似随机、输出在值域上等概率。
+    \item 冲突处理
+    \begin{subdashlist}
+      \item 开散列法：链地址法
+      \begin{subdashlist}
+        \item 做法：对每个散列地址建立一个链表，将散列到同一个地址不同关键字存入相应链表中。
+        \item 元素数目 $N$，模散列法 $M$ 取余，装载因子 $\alpha=\dfrac{N}{M}>1$ 表示链表平均长度。
+      \end{subdashlist}
+      \item 闭散列法：开放地址法
+      \begin{subdashlist}
+        \item 建立过程：根据散列函数计算位置，如果为空插入元素；如果有元素则探测表的后续空位置，插入元素。
+        \item 查找方法：计算散列地址，逐个查找下一地址直到查找匹配，查找成功；若最终地址对应元素为空，则查找不成功。
+        \item 元素数目 $N$，表长为 $M$，$\alpha=\dfrac{N}{M}<1$。
+        \item 因元素有链接元素功能，删除后可将被删除关键字加标志留在表中。
+      \end{subdashlist}
+    \end{subdashlist}
+  \end{dashlist}
+  \item 决定散列表查找性能的因素
+  \begin{dashlist}
+    \item 选用的散列函数
+    \item 选用的处理冲突方法
+    \item 散列表饱和的程度，即装载因子 $\alpha=\dfrac{N}{M}$ 的大小
+  \end{dashlist}
+\end{numlist}
+
+\lecture{Lecture 9 排序}
+\begin{numlist}
+  \item 冒泡排序（稳定）
+  \begin{dashlist}
+    \item 步骤：依次比较两个相邻的元素并交换位置，直至遍历结束，称为一趟冒泡；这样做 $n-1$ 趟冒泡就能把所有元素排好序。
+    \item 复杂度：比较操作次数为 $n(n-1)/2$，故时间复杂度为 \bigO{n^2}。
+    \item 改进：设置标志，如果没有交换操作则无逆序。这种情况下最好情况 $n-1$ 次比较，0 次交换。
+  \end{dashlist}
+  \item 插入排序
+  \begin{dashlist}
+    \item 直接插入排序（稳定）
+    \begin{subdashlist}
+      \item 步骤：插入第 $i+1$ 个元素时，前面元素已经排好，将待插入元素和从后到前地与前面子序列中元素比较并找到合适位置插入，原来元素向后顺移。
+      \item 时间复杂度：\bigO{n^2}。
+      \begin{subdashlist}
+        \item 最好情况：已经有序，比较 $n-1$ 次，元素移动 $2(n-1)$ 次。
+        \item 最坏情况：完全逆序，比较 $n(n-1)/2$ 次，元素移动 $n(n-1)/2$ 次。
+        \item 平均情况：比较 $n^2/4$ 次，移动 $n^2/4$ 次。
+      \end{subdashlist}
+    \end{subdashlist}
+    \item 折半插入排序
+    \begin{subdashlist}
+      \item 时间复杂度：\bigO{n^2}。
+      \item $n$ 个元素的序列比较次数约为 $n\log n$，最坏和平均情况下的比较次数要好于直接插入排序，但在最好情况下不如直接插入排序；
+      \item 元素移动次数与直接插入排序相同，依赖于元素的初始排列。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 选择排序（不稳定）
+  \begin{dashlist}
+    \item 步骤：在 $a[i]\sim a[n-1]$ 中选择最小的元素并将其与第一个元素交换，然后在 $a[i+1]\sim a[n-1]$ 中重复上述步骤，直到仅余一个元素。
+    \item 评价：
+    \begin{subdashlist}
+      \item 比较次数与序列初始排列无关，需要 $n(n-1)/2$ 次比较操作。
+      \item 元素移动次数与待排序列初始排列有关，介于 0 次和 $n-1$ 次之间。
+      \item 适合元素规模大，用于比较的关键字规模小的序列。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 基本排序方法比较
+\end{numlist}
+
+\begin{center}\scriptsize
+\begin{tabularx}{\textwidth}{L{1.35cm}YYYYYYY}
+\toprule
+\rowcolor{TableHead} 排序方法 & 比较次数（最好情况） & 比较次数（最坏情况） & 比较次数（平均） & 移动次数（最好情况） & 移动次数（最坏情况） & 移动次数（平均） & 稳定性 \\
+\midrule
+直接插入排序 & \bigO{n} & \bigO{n^2} & $n^2/4$ & \bigO{n} & \bigO{n^2} & $n^2/4$ & $\sqrt{\ }$ \\
+折半插入排序 & \bigO{n\log_2 n} & -- & -- & \bigO{n} & \bigO{n^2} & -- & $\sqrt{\ }$ \\
+冒泡排序 & \bigO{n} & \bigO{n^2} & $n^2/2$ & 0 & \bigO{n^2} & $n^2/2$ & $\sqrt{\ }$ \\
+选择排序 & \bigO{n^2} & -- & -- & 0 & \bigO{n} & -- & $\times$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{dashlist}
+  \item 平均时间复杂度都是 \bigO{n^2}。
+  \item 直接插入排序对规模很小的待排序列非常有效；平均情况直接插入排序比冒泡排序快一倍；对于基本有序的序列，插入排序性能要好于选择排序。
+  \item 选择排序的性能与待排列序列的初始特性基本无关；对于元素规模很大而关键字项规模比较小的序列，选择排序具有更好的时间效率。
+  \item 选择排序是不稳定的，插入排序和冒泡排序都是稳定的。
+  \item 基本排序除一个辅助元素外，不需要其他额外内存。
+\end{dashlist}
+
+\begin{numlist}
+  \setcounter{enumi}{4}
+  \item 希尔排序
+  \begin{dashlist}
+    \item $h$-排序：序列中间距为 $h$ 的元素有序。
+    \item 思想：设计步长序列 $h_0,h_1,\ldots,h_m$，$h_0=1$，第 $i$ 步将序变为 $h_{m+1-i}$-排序，第 $m+1$ 步后，排序完成。
+    \item 时间复杂度估计为 $n^{1.25}\sim 1.6n^{1.25}$。
+    \item 性能取决于步长序列的选择。
+  \end{dashlist}
+  \item 快速排序（不稳定）
+  \begin{dashlist}
+    \item 思想：取序列中某元素为划分元素，将序列划分为左右两个子序列，使左侧序列全部小于划分元素，右侧序列全部大于划分元素；对于子序列同样划分操作，当所有元素都在正确的位置，排序完成。
+    \item 步骤：（$l$ 和 $r$ 为序列的第一个和最后一个元素）
+    \begin{subdashlist}
+      \item 选择 $a[r]$ 作为划分元素；
+      \item 从序列最左边向中间扫描，找比划分元素大的元素；
+      \item 从序列最右边向中间扫描，找比划分元素小的元素；
+      \item 交换两个元素，使大元素在右，小元素在左；
+      \item 当扫描指针相遇时，和划分元素交换，划分完成。
+    \end{subdashlist}
+    \item 性能分析：
+    \begin{subdashlist}
+      \item 最好情况下，每个次划分将序列分成两个大小相等的部分，时间复杂度为 \bigO{n\log n}。
+      \item 平均情况下，快速排序时间复杂度也是 \bigO{n\log n}。
+      \item 对于已经有序的数据序列，所有的划分将退化，在这种最坏情况下，快速排序时间复杂度为 \bigO{n^2}。
+      \item 快速排序平均情况下需要 \bigO{\log n} 的递归栈开销，但在最坏情况下可达到 \bigO{n}。
+      \item 改进：
+      \begin{subdashlist}
+        \item 为避免最坏情况，可采用中间元素法或快速随机排序；
+        \item 当子序列过小时对该序列调用插入排序。
+      \end{subdashlist}
+    \end{subdashlist}
+  \end{dashlist}
+  \item 归并排序（自底向上）
+  \begin{dashlist}
+    \item 归并：将两个或两个以上的有序序列合并成一个新的有序序列。
+    \item 归并排序：把序列看成 $n$ 个长度为 1 的有序子序列，自底向上两两归并。
+    \item 评价：
+    \begin{subdashlist}
+      \item 每一次归并时间复杂度为 \bigO{n}，次数为 $\left\lceil\log_2 n\right\rceil$，所以总时间复杂度为 \bigO{n\log n}。
+      \item 缺点：占用内存较多，需要额外存储空间 \bigO{n}。
+      \item 归并算法是否稳定取决于归并排序本身。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 归并排序（自顶向下）
+  \begin{dashlist}
+    \item 步骤：
+    \begin{subdashlist}
+      \item 首先把整个待排序序列划分为两个长度大致相等的部分，称为左子表和右子表。
+      \item 分别对两个子表递归进行排序。
+      \item 归并排序好的两个子表。
+    \end{subdashlist}
+    \item 评价：
+    \begin{subdashlist}
+      \item 时间复杂度和自底向上的归并排序相似，复杂度为 \bigO{n\log n}。
+      \item 需要额外的存储空间 \bigO{n}。
+      \item 运行时间只与序列长度有关，与输入序列的序列特性无关。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 堆排序（不稳定）
+  \begin{dashlist}
+    \item 步骤：
+    \begin{subdashlist}
+      \item 自底向上构造初始最大堆；
+      \item 堆尾和堆顶元素交换位置，堆序列长度减一，自顶向下堆化调整堆。
+      \item 重复上述步骤，当堆为空时，排序完成。
+    \end{subdashlist}
+    \item 评价：
+    \begin{subdashlist}
+      \item 自底向上构造堆时间复杂度为 \bigO{n}，删除 $n$ 个堆顶元素并重新调整为新堆的时间复杂度为 \bigO{\log n}，总时间复杂度为 \bigO{n\log n}。
+      \item 堆排序原地操作，不需要额外的空间。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 比较排序的决策树表示
+  \begin{dashlist}
+    \item 决策树高度确定了需要进行比较的次数；
+    \item 排序算法可期待的最好的时间复杂度为 \bigO{n\log n}。
+  \end{dashlist}
+  \item 排序方法小结
+\end{numlist}
+
+\begin{center}\scriptsize
+\begin{tabularx}{\textwidth}{L{1.35cm}YYYYYYY}
+\toprule
+\rowcolor{TableHead} 排序方法 & 比较次数（最好） & 比较次数（最坏） & 移动次数（最好） & 移动次数（最坏） & 稳定性 & 附加存储（最好） & 附加存储（最差） \\
+\midrule
+直接插入排序 & \bigO{n} & \bigO{n^2} & \bigO{n} & \bigO{n^2} & $\sqrt{\ }$ & 1 & 1 \\
+折半插入排序 & \bigO{n\log_2 n} & \bigO{n^2} & \bigO{n} & \bigO{n^2} & $\sqrt{\ }$ & 1 & 1 \\
+冒泡排序 & \bigO{n} & \bigO{n^2} & 0 & \bigO{n^2} & $\sqrt{\ }$ & 1 & 1 \\
+选择排序 & \bigO{n^2} & \bigO{n^2} & 0 & \bigO{n} & $\times$ & 1 & 1 \\
+快速排序 & \bigO{n\log_2 n} & \bigO{n^2} & \bigO{n\log_2 n} & \bigO{n^2} & $\times$ & \bigO{\log_2 n} & \bigO{n} \\
+归并排序 & \bigO{n\log_2 n} & \bigO{n\log_2 n} & \bigO{n\log_2 n} & \bigO{n\log_2 n} & $\sqrt{\ }$ & \bigO{n} & \bigO{n} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\lecture{Lecture 10 数值计算概念、误差}
+\begin{numlist}
+  \item 数值计算：数值计算是采用数学的方法对连续的数进行计算，从而模拟真实世界的过程。
+  \item 数值问题
+  \begin{dashlist}
+    \item 变量的取值是连续的；
+    \item 符合一定精度要求的近似解可能有无穷多个；
+    \item 应该关注数值解的存在性、唯一性、最优性、精确性；时间和空间复杂度。
+  \end{dashlist}
+  \item 适定问题
+  \begin{dashlist}
+    \item 条件：解存在、解唯一、连续依赖于问题的输入。
+    \item 解可能对输入数据敏感，称为病态。
+  \end{dashlist}
+  \item 误差
+  \begin{dashlist}
+    \item 定义：问题的真解和数值方法得到的近似解之间的偏差。
+    \item 原因：输入数据可能不精确，或者不能被精确表示；计算过程是不精确的。
+    \item 表达式：
+    \begin{subdashlist}
+      \item 绝对误差=真值-近似值：$E(x)=x-\tilde{x}$
+      \item 相对误差=绝对误差/真值：$E_r(x)=\dfrac{x-\tilde{x}}{x}=\dfrac{E(x)}{x}$
+      \item 近似值=真值$\times$（1-相对误差）：$\tilde{x}=x\cdot(1-E_r(x))$
+      \item 相对误差$\approx$估计误差/近似值：$E_r(x)=\dfrac{E(x)}{\tilde{x}}$
+      \item 总误差=数据误差（数据近似）+计算误差（模型近似）
+
+      一元标量函数：$f:R\to R$
+      \[
+        E=f(x)-\tilde{f}(\tilde{x})=f(x)-f(\tilde{x})+f(\tilde{x})-\tilde{f}(\tilde{x})=E_d+E_c.
+      \]
+      \item 输入数据可能是前级计算的结果，数据误差也称传播误差。
+      \item 数据误差由函数性质决定、计算误差由采用的具体计算算法决定。
+      \item 计算误差=截断误差+舍入误差
+      \begin{subdashlist}
+        \item 截断误差：对于实际输入数据，理论上的真实结果与用给定算法经过精确计算得到的结果之间的差异，一般由无穷级数的截断，有限差分代替导数或者收敛之前终止迭代等近似造成。
+        \item 舍入误差：用给定算法经过精确计算得到的结果，与用同样算法经有限精度运算得到结果之间的差异，是由实数的不精确表示以及对他们的操作引起的。
+      \end{subdashlist}
+    \end{subdashlist}
+  \end{dashlist}
+  \item 误差分析：用有限差分来估计函数的导数：
+  \begin{dashlist}
+    \item 前向差分
+    \[
+      f(x+h)=f(x)+f'(x)h+\frac{f''(x)}{2}h^2+\frac{f'''(x)}{6}h^3+o(h^4)
+    \]
+    \[
+      f'(x)=\frac{f(x+h)-f(x)}{h}+o(h)\approx \frac{f(x+h)-f(x)}{h}
+    \]
+    \begin{subdashlist}
+      \item 忽略高阶项，截断误差为 $\dfrac{Mh}{2}$，$M$ 为 $\theta$ 很接近 $x$，$|f''(\theta)|$ 的上界。
+      \item 如果函数值计算的舍入误差为 $\varepsilon$，则舍入误差的上界为 $\dfrac{2\varepsilon}{h}$。
+      \item 总误差为 $\dfrac{Mh}{2}+\dfrac{2\varepsilon}{h}$，截断误差和舍入误差趋势相反。
+      \item 总误差最小：$h_{min}=2\sqrt{\dfrac{\varepsilon}{M}}$；当 $h$ 较大时，截断误差占据主导；当 $h$ 较小时，舍入误差比重会增加。
+    \end{subdashlist}
+    \item 后项差分
+    \[
+      f'(x)=\frac{f(x)-f(x-h)}{h}+o(h)\approx\frac{f(x)-f(x-h)}{h}
+    \]
+    \item 中心差分
+    \[
+      f'(x)=\frac{f(x+h)-f(x-h)}{2h}+o(h^2)\approx\frac{f(x+h)-f(x-h)}{2h}
+    \]
+    \begin{subdashlist}
+      \item 中心差分的精度更高一些（截断误差阶次更高，舍入误差减半）
+      \item 总误差为 $\dfrac{Th^2}{6}+\dfrac{\varepsilon}{h}$，$T$ 为 $\theta$ 很接近 $x$，$|f'''(\theta)|$ 的上界。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 前向误差与后向误差
+  \begin{dashlist}
+    \item 给定实数域上的函数 $y=f(x)$，计算结果为 $\hat{y}$。
+    \begin{subdashlist}
+      \item 前向误差：$\Delta y=\hat{y}-y$
+      \item 后向误差：$\Delta x=\hat{x}-x$
+    \end{subdashlist}
+  \end{dashlist}
+  \item 条件数与敏感性
+  \begin{dashlist}
+    \item 比较前向相对误差和后向相对误差，可以确定计算对误差的敏感性。
+    \item 条件数：$cond=\dfrac{|relative\ forward\ error|}{|relative\ backward\ error|}$，表示从输入数据的相对差异到解的相对差异的放大系数。
+    \item $cond\le 1$ 表明问题是不敏感的，是良态的；$cond\gg 1$ 表明问题是敏感的，是病态的。
+    \item 可以通过相对后向误差和条件数的上限，估计相对前向误差：
+    \[
+      \left|\begin{matrix} relative\\ forward\ error\end{matrix}\right|
+      \le cond\times
+      \left|\begin{matrix} relative\\ backward\ error\end{matrix}\right|.
+    \]
+    \item 当输入或输出为 0 时，无法估计相对条件数，可采用绝对条件数：
+    \[
+      cond_{abs}=\frac{|forward\ error|}{|backward\ error|}.
+    \]
+  \end{dashlist}
+  \item 函数的条件数
+  \begin{dashlist}
+    \item 绝对条件数：$cond_{abs}=|f'(x)|$
+    \item 相对条件数：$cond\approx\left|\dfrac{x f'(x)}{f(x)}\right|$
+  \end{dashlist}
+  \item 原函数和反函数的条件数与敏感性
+  \begin{dashlist}
+    \item 函数 $y=f(x)$ 及其反函数 $x=f^{-1}(y)$，条件数互为倒数。
+    \item 函数的前向误差和后向误差恰好是反函数的后向误差和前向误差。
+    \item 函数求值和方程求解问题的敏感性是相反的。
+  \end{dashlist}
+  \item 浮点数
+  \begin{dashlist}
+    \item 描述参数：$\beta$（基数）、$p$（精度）、$[L,U]$（指数范围）
+    \item 表示公式：
+    \[
+      x=\pm\left(d_0+\frac{d_1}{\beta}+\frac{d_2}{\beta^2}+\cdots+\frac{d_{p-1}}{\beta^{p-1}}\right)\beta^E
+    \]
+    其中：$0\le d_i<\beta$，$i=0,1,\ldots,p-1$，$L\le E\le U$，$m=d_0d_1\ldots d_{p-1}$ 称为尾数或有效数字，$E$ 称为浮点数 $x$ 的指数。
+    \item 正规化：
+    \begin{subdashlist}
+      \item 定义：除非表示的数为 0，否则尾数的首位 $d_0$ 不为 0。
+      \item 意义：对于二进制，节约 1 比特，任意浮点数表示方法唯一，最大程度利用有限的位数，使得浮点数表示的精度最大化。
+    \end{subdashlist}
+    \item 性质：
+    \begin{subdashlist}
+      \item 浮点数系统中能表示的浮点数不是均匀分布的，正规化把 0 附近的低精度数排除在外。
+      \item 所有正规化浮点数的总数为 $2(\beta-1)\beta^{p-1}(U-L+1)+1$。
+      \item 最小的正的正规化浮点数 $UFL=\beta^L$，称为下溢限。
+      \item 最大的正规化浮点数 $OFL=\beta^{U+1}(1-\beta^{-p})$，称为上溢限。
+      \item 任何大于 OFL 或小于 UFL 的正的浮点数都不能在浮点数系统中表示。
+    \end{subdashlist}
+  \end{dashlist}
+  \item IEEE 浮点数系统
+  \begin{dashlist}
+    \item 单精度与双精度：
+    \begin{subdashlist}
+      \item 单精度浮点 32 位：符号为 1 位、尾数实际 23 位（可表示 24 位，第一位默认为 1）、指数 8 位。
+      \item 双精度浮点 64 位：符号位 1 位、尾数实际 52 位（可表示 53 位，第一位默认位 1）、指数 11 位。
+    \end{subdashlist}
+    \item 性质（以单精度为例）
+    \begin{subdashlist}
+      \item 8bit 指数位 $c$，固定偏移值 127，即 $E=c-127$。
+      \item 正规化单精度浮点数的指数范围：-126～127（$c=1\sim254$）
+      \item 特殊情况：
+      \begin{subdashlist}
+        \item 指数位全 0（$c=0$）：
+        \item 尾数全 0：表示+0 和-0，正负由符号位决定。
+        \item 尾数不为 0，称为次正规化数。此时不再隐含首位为 1，固定指数为 -126，以降低精度为代价扩展浮点数的范围（逐渐下溢）。
+      \end{subdashlist}
+      \item 浮点数能表示的浮点数是有限的，离散的，称为机器数。
+    \end{subdashlist}
+    \item 舍入：如果一个实数不能在浮点数系统中准确地表示，就需要用这个实数周围的浮点数 $fl(x)$ 来近似表示。
+    \begin{subdashlist}
+      \item 舍入原则：
+      \begin{subdashlist}
+        \item 截断：将 $x$ 的 $\beta$ 基底展开的第 $p-1$ 位之后截去，也称零舍入法。
+        \item 最近舍入：取与 $x$ 最接近的浮点数，在相等情况下取最后一个为偶数。
+      \end{subdashlist}
+    \end{subdashlist}
+  \end{dashlist}
+  \item 有效数字
+  \begin{dashlist}
+    \item 定义：浮点数 $x^*=\pm\left(d_0+\dfrac{d_1}{\beta}+\dfrac{d_2}{\beta^2}+\cdots+\dfrac{d_{p-1}}{\beta^{p-1}}\right)\beta^E$ 其中 $x^*$ 是 $x$ 基于最近舍入的近似值，则满足 $|x-x^*|\le\dfrac12\times\beta^{E-p+1}$。定义 $x^*$ 的有效数字位数为 $p$。
+    \item 对于具有 $p$ 位有效数字的浮点数：
+    \begin{subdashlist}
+      \item 绝对误差：$|E_a(x)|\le\dfrac12\times\beta^{E-p+1}$
+      \item 相对误差：$|E_r(x)|=\left|\dfrac{E_a(x)}{x}\right|\le\dfrac{1}{2d_0}\times\beta^{-(p-1)}$
+      \item 对于二进制数，有 $p$ 位有效数字的相对误差为 $2^{-p}$
+    \end{subdashlist}
+    \item 机器精度：浮点数系统中非零实数最大可能的相对误差
+    \[
+      \left|\frac{fl(x)-x}{x}\right|\le \epsilon_{mach}
+    \]
+    \begin{subdashlist}
+      \item 二进制单精度浮点数的相对误差为 $2^{-24}$
+      \item 二进制双精度浮点数的相对误差为 $2^{-53}$
+    \end{subdashlist}
+  \end{dashlist}
+  \item 浮点运算
+  \begin{dashlist}
+    \item 步骤：将实数转化为浮点数，对浮点数进行运算，运算结果舍入成浮点数。
+    \item 特点：
+    \begin{subdashlist}
+      \item 浮点数的运算是不封闭的；
+      \item 每次运算都会造成舍入误差；
+      \item 结合律，交换律，分配律等均无法满足；
+      \item 浮点数的运算结果与实数的运算结果不同。
+    \end{subdashlist}
+    \item 精度损失：
+    \begin{subdashlist}
+      \item 加法和减法：指数位匹配，移动尾数，导致精度损失（大数吃小数）
+      \item 乘法：两个 $p$ 位的尾数乘积结果有 $2p$ 位，舍入造成精度损失。
+      \item 除法：两个 $p$ 位的尾数相除结果一般超过 $p$ 位也要进行舍入。
+    \end{subdashlist}
+    \item 抵消：两个相近的数相减会造成有效数字的损失，导致舍入误差在计算中占主导地位。
+    \item 浮点运算还可能导致溢出产生错误。
+  \end{dashlist}
+\end{numlist}
+
+\lecture{Lecture 11 线性方程组}
+\begin{numlist}
+  \item 线性方程组
+  \begin{dashlist}
+    \item 已知 $A\in R^{m\times n}$，$b\in R^{m\times1}$，求 $x\in R^{n\times1}$ 满足 $Ax=b$
+    \item 从线性空间的角度理解，检验 $b$ 是否属于 $A$ 列向量张成的空间。
+    \item 若 $b$ 属于 $A$ 列矢量张成的空间，则称方程组是相容的。
+    \item 若 $m<n$，方程组欠定，一般情况下，有无穷多个解；
+    \item 若 $m>n$，方程组超定，一般情况下，无解；
+    \item 若 $m=n$，通过 $A$ 的奇异性和方程组相容性判断解的存在性。
+    \item 对于方阵 $A$ 的线性方程组
+    \begin{subdashlist}
+      \item 唯一解：$A$ 非奇异；
+      \item 无穷多解：$A$ 奇异但方程组相容；
+      \item 无解：$A$ 奇异但方程组不相容。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 向量的范数
+  \begin{dashlist}
+    \item $n$ 维向量空间 $R^n$ 上的范数是从 $R^n$ 到 $R$ 的函数，记作 $\|\cdot\|$，对 $x\in R^n$ 满足：
+    \begin{subdashlist}
+      \item 正定性：$\|x\|\ge0$，$\|x\|=0$，当且仅当 $x=0$
+      \item 齐次性：$\forall\lambda\in R$，$\|\lambda x\|=|\lambda|\|x\|$
+      \item 三角不等式：$\|x+y\|\le\|x\|+\|y\|\to\|x-y\|\ge\bigl|\|x\|-\|y\|\bigr|$
+    \end{subdashlist}
+    \item 向量的 $p$-范数
+
+    对于大于等于 1 的实数 $p$：$\|x\|_p=\left(\sum_{i=1}^{n}|x_i|^p\right)^{1/p}$。
+    \begin{subdashlist}
+      \item 1-范数：$\|x\|_1=\sum_{i=1}^{n}|x_i|$
+      \item 2-范数：$\|x\|_2=\left(\sum_{i=1}^{n}|x_i|^2\right)^{1/2}$
+      \item $\infty$-范数：$\|x\|_\infty=\max_i|x_i|$
+    \end{subdashlist}
+  \end{dashlist}
+  \item 矩阵的范数
+  \begin{dashlist}
+    \item 所有 $m\times n$ 的实矩阵空间 $R^{m\times n}$ 中，矩阵范数是 $R^{m\times n}$ 到 $R$ 的函数，并满足：
+    \begin{subdashlist}
+      \item 正定性：$\|A\|\ge0$，$\|A\|=0$，当且仅当 $A=0$
+      \item 齐次性：$\forall\lambda\in R$，$\|\lambda A\|=|\lambda|\|A\|$
+      \item 三角不等式：$\|A+B\|\le\|A\|+\|B\|\to\|A-B\|\ge\bigl|\|A\|-\|B\|\bigr|$
+    \end{subdashlist}
+    \item 对 $A,B\in R^{n\times n}$
+    \begin{subdashlist}
+      \item 乘法服从范数：还满足 $\|AB\|\le\|A\|\|B\|$
+      \item 相容性范数：还满足 $\forall x\in R^n$，$\|Ax\|\le\|A\|\|x\|$
+    \end{subdashlist}
+    \item 矩阵的 Frobenius 范数
+    \[
+      \|A\|_F=\left(\sum_{i=1}^{m}\sum_{j=1}^{n}|a_{ij}|^2\right)^{1/2}=\bigl(trace(AA^T)\bigr)^{1/2}
+    \]
+    \begin{subdashlist}
+      \item 是一种乘法服从范数。
+    \end{subdashlist}
+    \item 矩阵的诱导范数
+    \[
+      \|A\|_p=\max_{x\ne0}\frac{\|Ax\|_p}{\|x\|_p}
+    \]
+    \begin{subdashlist}
+      \item 1-范数：$\|A\|_1=\max_j\sum_{i=1}^{m}|a_{ij}|$，列向量绝对值和的最大值；
+      \item $\infty$-范数：$\|A\|_\infty=\max_i\sum_{j=1}^{n}|a_{ij}|$，行向量绝对值和的最大值。
+      \item 2-范数：
+      \[
+        \|A\|_2=\max_{x\ne0}\frac{\|Ax\|_2}{\|x\|_2}=\max_{\|x\|_2=1}\|Ax\|_2=\max_{\|x\|_2=1}(x^TA^TAx)^{1/2}
+      \]
+      如果 $A$ 是方阵：
+      \[
+        \|A\|_2=\bigl(\lambda_{max}(A^TA)\bigr)^{1/2}=|\lambda(A)|_{max}
+      \]
+    \end{subdashlist}
+  \end{dashlist}
+  \item 敏感性问题
+  \[
+    \frac{\|\Delta x\|}{\|x\|}\le\|A\|\|A^{-1}\|\left(\frac{\|\Delta b\|}{\|b\|}+\frac{\|\Delta A\|}{\|A\|}\right)
+  \]
+  \begin{dashlist}
+    \item $\dfrac{\|\Delta x\|}{\|x\|}$ 为前向误差，而 $\dfrac{\|\Delta b\|}{\|b\|}+\dfrac{\|\Delta A\|}{\|A\|}$ 为后向误差；
+    \item 求解线性方程组的条件数的上界 $cond(A)=\|A\|\|A^{-1}\|$。
+  \end{dashlist}
+  \item 矩阵的条件数
+  \[
+    \|A\|\|A^{-1}\|=\left(\max_{x\ne0}\frac{\|Ax\|}{\|x\|}\right)\left(\min_{x\ne0}\frac{\|Ax\|}{\|x\|}\right)^{-1}
+  \]
+  \[
+    D=diag(d_i),\qquad cond(D)=\frac{\max|d_i|}{\min|d_i|}
+  \]
+  对于 2-范数，$cond(A)=\dfrac{|\lambda(A)|_{max}}{|\lambda(A)|_{min}}$。
+
+  若矩阵奇异，规定 $cond(A)=\infty$
+  \begin{dashlist}
+    \item 矩阵的条件数越大，说明矩阵越接近奇异；
+    \item $cond(A)\ge1$；$cond(\gamma A)=cond(A)$，$\gamma\ne0$
+    \item 矩阵的条件数刻画了矩阵对于非零矢量最大的伸展和压缩能力。
+  \end{dashlist}
+  \item 解线性方程组—高斯消去法
+  \begin{dashlist}
+    \item 计算复杂度分析
+    \begin{subdashlist}
+      \item 空间复杂度：原地操作 \bigO{n^2}，无需额外存储空间
+      \item 时间复杂度：消元 \bigO{n^3/3}，回代 \bigO{n^2}。
+    \end{subdashlist}
+    \item 选主元（消元过程中要用对角线元素做除数）
+    \begin{subdashlist}
+      \item 列选主元：在第 $i$ 步消元时选择该列绝对值最大的单元作除数。
+      \item 全选主元：在第 $i$ 步选择系数矩阵右下矩阵最大的元素，通过行列变换交换到主元素位置。
+      \item 影响：
+      \begin{subdashlist}
+        \item 列选主元改变了方程的顺序，全选主元改变方程和解的顺序。
+        \item 计算复杂度不高于消元复杂度，主要操作为比较次数。列选主元 \bigO{n^2}，全选主元 \bigO{n^3}。
+      \end{subdashlist}
+      \item 矩阵表示：行交换左乘 $P_k$，列交换右乘 $Q_k$，注意解向量元素顺序变化。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 初等消去矩阵
+  \begin{dashlist}
+    \item 消元过程可以用一系列的初等消去阵 $M_1,M_2,\ldots,M_{n-1}$ 实现。
+    \item $M_k$ 是一个非奇异下三角矩阵，对角线元素为 1；
+    \item $M_k=I-\mathbf{m}_k e_k^T$，$\mathbf{m}_k=[0,\ldots,0,m_{k+1},\ldots,m_n]^T$；
+    \item $M_k^{-1}=I+\mathbf{m}_k e_k^T$，对其非对角元素符号取反；
+    \item $j>k$，$e_k^T\mathbf{m}_j=0$，$M_kM_j=I-\mathbf{m}_ke_k^T-\mathbf{m}_je_j^T$，$L_kL_j=I+\mathbf{m}_ke_k^T+\mathbf{m}_je_j^T$
+  \end{dashlist}
+  \item 解线性方程组—LU 分解
+  \begin{dashlist}
+    \item 步骤：$Ax=LUx=b$，令 $Ux=y$，先解 $Ly=b$，再回代求解 $Ux=y$。
+    \item 优点：若需要求解的方程 $A$ 固定，用 LU 分解只需一次，每个方程组回代求解即可。
+  \end{dashlist}
+  \item 线性方程组求解精度
+  \begin{dashlist}
+    \item 计算残差：$r=b-A\hat{x}$
+    \item 相对残差：$\dfrac{\|r\|}{\|A\|\|\hat{x}\|}$
+    \item 残差与相对误差关系：
+    \[
+      \frac{\|\Delta x\|}{\|\hat{x}\|}\le\frac{\|A^{-1}\|\|r\|}{\|\hat{x}\|}=cond(A)\frac{\|r\|}{\|A\|\|\hat{x}\|}
+    \]
+    \begin{subdashlist}
+      \item 当 $A$ 为良态时，小的相对残差意味着解的相对误差也小；
+      \item 当 $A$ 为病态时，稳定的算法可以得到小的残差，但解的精度不一定高。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 解线性方程组—乔列斯基分解
+  \begin{dashlist}
+    \item 对于对称正定矩阵 $A$ 可分解为 $A=LL^T$，其中 $L$ 为下三角阵。
+    \item 正定矩阵中主元是占优势的，不需要选主元即可保证数值稳定。
+    \item 系数矩阵 $A$ 是对称正定矩阵，因此只存储 $A$ 的下三角部分即可。
+    \item 分解的乘法和加法次数都约为 $\dfrac{n^3}{6}$，是 LU 分解的一半。
+  \end{dashlist}
+  \item 迭代解线性方程组—雅可比方法
+  \begin{dashlist}
+    \item 令 $A=D+L+U$，$D$ 为对角阵，$L$ 和 $U$ 为对角线之外的 $A$ 的下上三角部分。
+    \item 不动点迭代公式：$x^{(k)}=D^{-1}\left[b-(L+U)x^{(k-1)}\right]$
+    \item $D$ 矩阵求逆时间复杂度为 \bigO{n}，雅可比方法的计算复杂度为 \bigO{n^2}
+    \item 分量形式：
+    \[
+      x_i^{(k)}=\frac{b_i-\sum_{j\ne i}a_{ij}x_j^{(k-1)}}{a_{ii}}
+    \]
+    （迭代时只用上一轮的值，第 $i$ 行求 $x_i$）
+  \end{dashlist}
+  \item 迭代解线性方程组—高斯赛德方法
+  \begin{dashlist}
+    \item 不动点迭代公式：$x^{(k)}=(D+L)^{-1}\left[b-Ux^{(k-1)}\right]$
+    \item $D+L$ 矩阵求逆时间复杂度为 \bigO{n^2}，总计算复杂度为 \bigO{n^2}
+    \item 分量形式：
+    \[
+      x_i^{(k)}=\frac{b_i-\sum_{j<i}a_{ij}x_j^{(k)}-\sum_{j>i}a_{ij}x_j^{(k-1)}}{a_{ii}}
+    \]
+    （迭代时能用新值用新值）
+  \end{dashlist}
+\end{numlist}
+
+\lecture{Lecture 12 拟合与插值}
+\begin{numlist}
+  \item 数据拟合
+  \begin{dashlist}
+    \item 给定 $m$ 个数据点 $(t_i,y_i)$，计算 $n$ 维的参数向量 $\mathbf{x}$，使得模型函数 $y=f(t,\mathbf{x})$
+    \[
+      \min\sum_{i=1}^{m}\bigl(y_i-f(t_i,\mathbf{x})\bigr)^2
+    \]
+    \item 线性拟合：$f$ 是 $\mathbf{x}$ 的线性函数
+  \end{dashlist}
+  \item 超定方程
+  \begin{dashlist}
+    \item 已知 $A\in R^{m\times n}$，$b\in R^{m\times1}$，求 $x\in R^{n\times1}$ 满足 $Ax=b$，$m>n$ 为超定方程；
+    \item 最小二乘意义下近似解 $\mathbf{x}$ 满足 $\min\|r\|_2^2=\min\|b-Ax\|_2^2$
+    \item $rank(A)=n$，$A$ 的列向量线性无关，最优解唯一；
+    \item $rank(A)<n$，$A$ 是欠定的，列向量线性相关，最优解不唯一
+  \end{dashlist}
+  \item 正规方程组求超定方程
+  \begin{dashlist}
+    \item 对残差求导并令导数为 0，得到正规方程组：
+    \[
+      A^TAx=A^Tb
+    \]
+    其中 $A^TA\in R^{n\times n}$，$b\in R^n$，$A^TA$ 对称正定，可用乔列斯基分解法。
+    \item 敏感性：
+    \[
+      \frac{|\Delta x|_2}{|x|_2}\le cond(A)\frac{1}{\cos\theta}\frac{|\Delta b|_2}{|b|_2}.
+    \]
+    \[
+      \frac{|\Delta x|_2}{|x|_2}\le \bigl(cond(A)^2\tan\theta+cond(A)\bigr)\frac{|\Delta A|_2}{|A|_2}.
+    \]
+    \begin{subdashlist}
+      \item $\tan\theta$ 很小时，正规方程组方法的条件数约为 $cond(A)$
+      \item $\tan\theta$ 很大时，正规方程组方法的条件数被平方项等放大。
+      \item 采用正规方程组会产生条件数的平方效应，导致敏感性恶化。
+    \end{subdashlist}
+    \item 计算复杂度
+    \begin{subdashlist}
+      \item 建立正规方程组：矩阵相乘，\bigO{mn^2/2}。
+      \item 乔列斯基分解方法：\bigO{n^3/6}
+      \item 总计算复杂度：\bigO{mn^2/2+n^3/6}
+    \end{subdashlist}
+  \end{dashlist}
+  \item 矩阵的伪逆和条件数
+  \begin{dashlist}
+    \item 非方阵 $A$ 通常没有严格意义下逆矩阵，若 $A$ 列满秩，可定义矩阵的伪逆为：
+    \[
+      A^+=(A^TA)^{-1}A^T
+    \]
+    则有 $A^+A=I$，是左伪逆
+    \item 最小二乘的解 $Ax=b$ 可以写成 $x=A^+b$
+    \item 矩阵的条件数：$cond(A)=\|A\|_2\|A^+\|_2$
+  \end{dashlist}
+  \item QR 分解求超定方程
+  \begin{dashlist}
+    \item 步骤：$Ax=Q\begin{bmatrix}R\\O\end{bmatrix}x=b\to\begin{bmatrix}R\\O\end{bmatrix}x=Q^Tb=\begin{bmatrix}c_1\\c_2\end{bmatrix}$，根据正交变换性质可以得到
+    \[
+      \text{原方程残差}\ \|r\|_2^2=\|c_1-Rx\|_2^2+\|c_2\|_2^2,
+    \]
+    所以最小二乘问题化为求解线性方程组 $Rx=c_1$
+    \item QR 分解—Householder 变换
+    \begin{subdashlist}
+      \item 步骤：
+      \begin{subdashlist}
+        \item 给定向量 $a=\begin{bmatrix}a_1\\a_2\end{bmatrix}$，$v=\begin{bmatrix}0\\a_2\end{bmatrix}-\|a\|_2e_k$，$H=I-2\dfrac{vv^T}{v^Tv}$，$H$ 矩阵可将 $a$ 第 $k$ 维以后的元素都变换为 0，对 $a_1$ 没有影响。依次对 $A$ 应用 $H$ 变换阵 $H_1,H_2,\ldots,H_n$ 实现 QR 分解。
+        \item 最后用回代法求解上三角最小二乘问题 $\begin{bmatrix}R\\O\end{bmatrix}x=Q^Tb=H_n\ldots H_1b$
+      \end{subdashlist}
+      \item 实现：
+      \begin{subdashlist}
+        \item 在 QR 分解过程中，$Q$ 矩阵无需显式构造；
+        \item $R$ 矩阵可与 $A$ 矩阵共用存储空间；
+        \item $H$ 矩阵中的向量 $v$ 也可以用 $A$ 的下三角存储。
+      \end{subdashlist}
+      \item 计算复杂度分析
+      \begin{subdashlist}
+        \item $A\in R^{m\times n}$，$b\in R^{m\times1}$，需 $n$ 个 $H$ 矩阵，第 $i$ 个 $H$ 矩阵需对 $(n-i+1)$ 个列矢量进行消元操作，消元操作乘法数为 $2(m-i)$。
+        \item 总乘法次数：$\sum_{i=0}^{n}2(m-i)(n-i+1)\approx mn^2-\dfrac{n^3}{3}$
+      \end{subdashlist}
+    \end{subdashlist}
+  \end{dashlist}
+  \item 正规方程组 vs. QR 分解
+  \begin{dashlist}
+    \item 正规方程组方法复杂度：$mn^2/2+n^3/6$
+    \item 基于 $H$ 变换的 QR 分解复杂度：$mn^2-n^3/3$
+    \item 当 $m\approx n$ 时，两种方法相当；
+    \item 当 $m\gg n$ 时，QR 分解的计算复杂度是正规方程组的两倍。
+    \item QR 分解避免正规方程组方法的条件数平方效应，使用范围广、精度高。
+  \end{dashlist}
+  \item 插值
+  \begin{dashlist}
+    \item 定义：给定 $m$ 个数据点，确定函数 $f:R\to R$，满足 $f(x_i)=y_i$，$i=1,\ldots,m$，$f$ 称为插值函数。
+    \item 可以加入其他的限制条件，比如函数在数据点的导数（斜率），函数的光滑程度、单调性、凸性等。
+  \end{dashlist}
+  \item 多项式插值
+  \begin{dashlist}
+    \item 基底函数（单项式或多项式）：$\phi_1(x),\phi_2(x),\ldots,\phi_n(x)$
+    \item 插值函数是基底函数的线性组合：$f(x_j)=\sum_{i=0}^{n}t_i\phi_i(x_j)$
+    \item 插值问题转化为求解线性方程组，$A\in R^{m\times n}$
+
+    其中，$m$ 为数据点的数量，$n$ 为插值函数中参数的数量。
+    \item $At=y$，$A\in R^{m\times n}$，$y\in R^m$，$m$ 个数据点和 $n$ 个基底函数
+    \begin{subdashlist}
+      \item $m>n$，一般没有解；
+      \item $m<n$，解不唯一；
+      \item $m=n$，且 $A$ 非奇异，则插值问题有唯一解，插值函数可以精确通过给定数据点，有唯一的 $n-1$ 阶多项式可以经过 $n$ 个不同的数据点，有多种方法可以计算插值的多项式，理论上给出同样的解。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 多项式插值—单项式基底函数
+  \begin{dashlist}
+    \item $\phi_j(x)=x^{j-1}$，$j=1,\ldots,n$，插值多项式 $P_{n-1}(x)=\sum_{i=1}^{n}t_ix^{i-1}$
+    \item $A$ 是范德蒙矩阵，只要满足 $x_i\ne x_j$，方程就有唯一解。
+    \item 直接求解矩阵方程得到插值系数的计算复杂度为 \bigO{n^3}。
+    \item 矩阵 $A$ 的条件数随插值点数增加快速增长。
+  \end{dashlist}
+  \item 拉格朗日插值
+  \begin{dashlist}
+    \item 拉格朗日基底函数：
+    \[
+      l_j(x)=\frac{\prod_{k=1,k\ne j}^{n}(x-x_k)}{\prod_{k=1,k\ne j}^{n}(x_j-x_k)}
+    \]
+    \item 拉格朗日插值多项式：
+    \[
+      p_{n-1}(x)=y_1l_1(x)+y_2l_2(x)+\cdots+y_nl_n(x)
+    \]
+    \item 拉格朗日插值形式容易确定；但计算函数值代价较高，求导积分比较复杂。
+  \end{dashlist}
+  \item 牛顿插值
+  \begin{dashlist}
+    \item 基底函数：$\pi_1(x)=1$；$\pi_j(x)=\prod_{k=1}^{j-1}(x-x_k)$，$j=2,3,\ldots,n$
+    \item 插值多项式可写作 $At=y$，其中 $A$ 为下三角矩阵。
+    \item 数据点次序不同，$A$ 矩阵条件数不同，应用中按需优选调整。
+  \end{dashlist}
+\end{numlist}
+
+\lecture{Lecture 13 非线性方程、最优化初步}
+\begin{numlist}
+  \item 非线性方程解的敏感性和病态性
+  \begin{dashlist}
+    \item 对 $f(x)=0$ 求解的条件数与计算 $f(x)$ 的值相反。
+    \begin{subdashlist}
+      \item 绝对条件数为 $1/|f'(x^*)|$
+      \item 重根的情况是病态的。
+    \end{subdashlist}
+    \item 近似解的条件（什么时候认为解已经接近真解）
+    \begin{subdashlist}
+      \item 残差足够小：$|f(\hat{x})|\approx0$（简单，但不一定准确）
+      \item 与真解足够接近：$|\hat{x}-x|\approx0$（更准确，但不好用）
+      \item 对于良态问题，上述两个条件等价。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 非线性方程迭代求解的收敛特性
+  \begin{dashlist}
+    \item 设第 $k$ 步迭代的误差：$e_k=x_k-x^*$
+    \item 解的收敛速度 $r$（序列 $r$ 阶收敛于 $x^*$）：
+    \[
+      \lim_{k\to\infty}\frac{|e_{k+1}|}{|e_k|^r}=C,\quad C>0
+    \]
+  \end{dashlist}
+\end{numlist}
+
+\begin{center}\small
+\begin{tabularx}{0.82\textwidth}{YYY}
+\toprule
+\rowcolor{TableHead} 条件 & 收敛速度 & 每步有效数字的变化 \\
+\midrule
+$r=1,\ C<1$ & 线性收敛 & 固定位数增加 \\
+$r>1$ & 超线性收敛 & 递增增加 \\
+$r=2$ & 平方收敛 & 增加一倍 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{numlist}
+  \setcounter{enumi}{2}
+  \item 二分法（Bisection Method）求解非线性方程
+  \begin{dashlist}
+    \item 原理：每次把搜索区间长度减半，直到区间长度收敛到设定的误差限。
+    \item 特性
+    \begin{subdashlist}
+      \item 二分法的 $r=1$，$C=0.5$，收敛速度是线性的。
+      \item 每次迭代解的可能区间长度减半，获得一个 bit 精度提高，保证收敛。
+      \item 设定解的收敛门限为 $tol$，则需要迭代次数为 $\left\lceil\log_2[(b-a)/tol]\right\rceil$
+      \item 迭代次数与函数具体形式无关，取决于初始区间长度和收敛门限。
+      \item 二分法只用到函数取值的符号，没有用到函数其他信息。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 不动点法
+  \begin{dashlist}
+    \item 原理：函数 $g:R\to R$ 的不动点满足：$x=g(x)$。取迭代公式 $x_{k+1}=g(x_k)$，对于 $f(x)=0$，可以有很多不动点函数，不动点函数的选择非常重要。
+    \item 迭代分析
+    \begin{subdashlist}
+      \item 不动点迭代收敛时：$\displaystyle\lim_{k\to\infty}\frac{|e_{k+1}|}{|e_k|^r}=|g'(x^*)|$
+      \item $|g'(x^*)|$ 描述了收敛速度：
+      \begin{subdashlist}
+        \item $|g'(x^*)|>1$，发散；
+        \item $|g'(x^*)|<1$，存在一个包含 $x^*$ 的区间，初值落在这个区间内收敛。
+        \item $|g'(x^*)|=C<1$：线性收敛；
+        \item $|g'(x^*)|=0$：超线性收敛。
+      \end{subdashlist}
+    \end{subdashlist}
+  \end{dashlist}
+  \item 牛顿法——对应一种规范的将方程转换为不动点函数形式的过程
+  \begin{dashlist}
+    \item 迭代公式：取 $g(x)=x-\dfrac{f(x)}{f'(x)}$，则迭代公式为 $x_{k+1}=x_k-\dfrac{f(x_k)}{f'(x_k)}$
+    \item 原理：牛顿法用 $x_k$ 点的切线近似 $f(x)$，得到一个线性函数，进而求解 $x_{k+1}$。
+    \item 特性：
+    \begin{subdashlist}
+      \item 需要注意 $f'(x^*)\ne0$；
+      \item 初值需比较接近方程的根（线性近似的准确度更高）；
+      \item 用不动点迭代方法分析牛顿法：$g'(x)=\dfrac{f(x)f''(x)}{(f'(x))^2}=0$，平方收敛。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 准牛顿法——割线法
+  \begin{dashlist}
+    \item 原理：用相邻两次迭代的数值通过有限差分近似导数。
+    \item 迭代公式：$x_{k+1}=x_k-f(x_k)\dfrac{x_k-x_{k-1}}{f(x_k)-f(x_{k-1})}$
+  \end{dashlist}
+  \item 反插法
+  \begin{dashlist}
+    \item 原理：将迭代过程中相邻三个点插值称为一个二次多项式 $x=p(y)$ 求解该多项式过零点来估计下一步迭代值。
+    \item 迭代公式：
+    \[
+    \begin{aligned}
+      x_{l+1}=p(0)=&\ x_{l-2}\frac{y_{l-1}y_l}{(y_{l-2}-y_{l-1})(y_{l-2}-y_l)}
+      +x_{l-1}\frac{y_{l-2}y_l}{(y_{l-1}-y_{l-2})(y_{l-1}-y_l)}\\
+      &+x_l\frac{y_{l-2}y_{l-1}}{(y_l-y_{l-2})(y_l-y_{l-1})},
+    \end{aligned}
+    \]
+    采用反向插值计算 $p(0)$ 作为下一次的迭代值。
+  \end{dashlist}
+  \item 保护法
+  \begin{dashlist}
+    \item 稳定的方法（如二分法）收敛速度比较慢，快速收敛的方法往往不稳定，对初值要求比较高。
+    \item 混合方法称为保护法，先用二分法确定大概区间，再用牛顿法精确求解。在限定区间内使用快速收敛方法，如果离开区间用安全算法使解回到计算区间，再次使用快速收敛算法。
+  \end{dashlist}
+  \item 最优化问题
+  \begin{dashlist}
+    \item 定义：对函数 $f:R^n\to R$ 和 $S\subseteq R^n$，寻找 $x^*\in S$，使得 $\forall x\in S$，$f(x^*)\le f(x)$，（$x^*$ 是 $f$ 的最小值点）
+    \item 最大值问题可以转化成最小值问题。
+    \item 分类：
+    \begin{subdashlist}
+      \item 连续优化问题
+      \begin{subdashlist}
+        \item 集合 $S$ 是连续的，比如 $x\in R^n$
+        \item 应用微积分等数学分析的方法，凸优化等方法求解。
+        \item 例子：最小二乘问题。
+      \end{subdashlist}
+      \item 离散优化问题
+      \begin{subdashlist}
+        \item 集合 $S$ 上的元素分布是不连续的，比如整数规划 $x\in[0,1]$
+        \item 应用组合数学和离散数学理论
+        \item 例子：最优编码、最小生成树、最短路径。
+      \end{subdashlist}
+    \end{subdashlist}
+    \item 连续优化问题
+    \begin{subdashlist}
+      \item 定义：$\min f(x)$，$s.t.\ g(x)=0\ and\ h(x)\le0$
+      \item 线性优化：$f,g$ 和 $h$ 都是线性函数。
+      \item 非线性优化：$f,g$ 和 $h$ 至少有一个是非线性的。
+    \end{subdashlist}
+    \item 优化问题的解
+    \begin{subdashlist}
+      \item 全局最小值：$f(x^*)\le f(x)$，$\forall x\in S$。
+      \item 局部最小值：$\exists\varepsilon>0$，$s.t.f(x^*)\le f(x)$，$\forall x\in\{y\in S\mid \|y-x^*\|\le\varepsilon\}$。
+    \end{subdashlist}
+    \item 最优解的存在性
+    \begin{subdashlist}
+      \item 定理：如果 $f$ 在有界闭集 $S\subseteq R^n$ 上连续，则 $f$ 在 $S$ 上存在全局最小值。
+      \item 如果 $S$ 不是闭的或 $S$ 无界，则 $f$ 在 $S$ 上可能没有全局或局部最小值。
+      \item 强制：连续函数 $f$ 在无界集 $S\subseteq R^n$ 满足 $\lim_{\|x\|\to\infty} f(x)=+\infty$，则 $f$ 在 $S$ 上存在最小值。
+    \end{subdashlist}
+    \item 最优解的唯一性
+    \begin{subdashlist}
+      \item 集合的凸性：集合中任意两点连线都属于这个集合。
+      \item $f$ 沿 $S$ 中任意线段的取值不超过连接线段端点函数值的弦，则称函数 $f:S\subseteq R^n\to R$ 在凸集 $S$ 上是凸的；若不与弦重合则为严格凸。
+      \item 凸集 $S\subseteq R^n$ 上的凸函数 $f$ 的局部最小值是 $f$ 在 $S$ 上的全局最小值；
+      \item 凸集 $S\subseteq R^n$ 上的严格凸函数 $f$ 的局部最小值是 $f$ 在 $S$ 上的唯一全局最小值；
+    \end{subdashlist}
+    \item 一阶最优化条件
+    \begin{subdashlist}
+      \item $n$ 元函数的临界点：$\nabla f(x)=0$。
+      \item 并不是所有临界点都是最小值点。
+    \end{subdashlist}
+    \item 二阶最优化条件
+
+    二阶连续可微函数 $f:S\subseteq R^n\to R$，我们以海森矩阵 $H_f(x)$ 区分临界点：
+    \[
+      \{H_f(x)\}_{ij}=\frac{\partial^2 f(x)}{\partial x_i\partial x_j}
+    \]
+    \begin{subdashlist}
+      \item 如果 $f$ 二阶偏导数连续，则 $f$ 的海森矩阵对称。
+      \item 定理：对二阶连续可微函数 $f:S\subseteq R^n\to R$，如果 $x^*$ 为 $f$ 的临界点，并且 $H_f(x^*)$ 正定，则 $x^*$ 是优化问题的一个局部最小值。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 基本优化方法——等式约束与拉格朗日函数
+  \begin{dashlist}
+    \item 求解问题：$\min f(\mathbf{x})$，$s.t.\ g(\mathbf{x})=0$，$f:R^n\to R$，$g:R^n\to R^m$，$m\le n$
+    \item 构造拉格朗日函数：$L(\mathbf{x},\bm{\lambda})=f(\mathbf{x})+\bm{\lambda}^T\mathbf{g}(\mathbf{x})$。
+
+    其中 $\bm{\lambda}\in R^m$：拉格朗日乘子。如果等式约束的数量为 $m$，则 $\bm{\lambda}$ 为 $m$ 维矢量。
+    \item 雅可比向量：
+    \[
+      \nabla L(\mathbf{x},\bm{\lambda})=
+      \begin{bmatrix}
+        \nabla f(x)+J_g^T(\mathbf{x})\bm{\lambda}\\
+        \mathbf{g}(\mathbf{x})
+      \end{bmatrix}
+    \]
+    其中 $J_g(x)$ 是 $\mathbf{g}(\mathbf{x})$ 的雅可比矩阵，为 $m$ 行 $n$ 列的矩阵。
+    \item 海森矩阵：
+    \[
+      H_L(\mathbf{x},\bm{\lambda})=
+      \begin{bmatrix}
+        B(\mathbf{x},\bm{\lambda}) & J_g^T(\mathbf{x})\\
+        J_g(\mathbf{x}) & O
+      \end{bmatrix},\qquad
+      B(\mathbf{x},\bm{\lambda})=H_f(x)+\sum_{i=1}^{m}\lambda_iH_{g_i}(x)
+    \]
+    若 $B(\mathbf{x}^*,\bm{\lambda}^*)$ 是正定的，$\mathbf{x}^*$ 是 $f$ 在等式 $g$ 约束下的最小值点。
+  \end{dashlist}
+  \item 一维优化
+  \begin{dashlist}
+    \item 一维无约束优化可通过求解 $f'(\mathbf{x})=0$ 求解
+
+    例如牛顿法：$x_{k+1}=x_k-\dfrac{f'(x_k)}{f''(x_k)}$
+    \item 单峰函数：$\exists x^*\in[a,b]$，$f(x^*)$ 是最小值，$x\le x^*$，$f$ 单调下降，$x\ge x^*$，$f$ 单调上升。
+
+    对于单峰函数，我们不断缩小寻优区间，避免函数导数复杂计算。
+  \end{dashlist}
+  \item 黄金分割搜索算法
+  \begin{dashlist}
+    \item 假设 $f$ 在 $[a,b]$ 上是单峰的，$x_1,x_2\in[a,b]$ 且 $x_1<x_2$
+
+    若 $f(x_1)<f(x_2)$，保留区间 $[a,x_2]$；若 $f(x_1)>f(x_2)$，保留区间 $[x_1,b]$。
+    \item 黄金分割搜索算法：
+    \begin{subdashlist}
+      \item 步骤：取 $x_1=(b-a)(1-\tau)+a$，$x_2=(b-a)\tau+a$，其中 $\tau=0.618$。
+      \item 特点：
+      \begin{subdashlist}
+        \item 每步迭代只需更新一个点，无需计算函数的导数；
+        \item 收敛速度是线性的，$C=0.618$，速度并不快；
+        \item 与二分法类似，只有函数取值参与比较。
+      \end{subdashlist}
+    \end{subdashlist}
+  \end{dashlist}
+  \item 最速下降法：
+  \begin{dashlist}
+    \item 给定初始值 $x_0$，迭代计算使函数值最小的点 $x_{k+1}=x_k-\alpha_k\nabla f(x_k)$
+    \item $\alpha_k$ 为步长，$-\nabla f(x)$ 是 $f$ 局部最速下降方向。
+    \item 只利用了函数在 $x$ 附近的局部信息，收敛速度有可能很慢；
+    \item 初值的选择影响计算结果。
+  \end{dashlist}
+  \item 牛顿法
+  \begin{dashlist}
+    \item 将 $x_{k+1}=x_k-\dfrac{f'(x_k)}{f''(x_k)}$ 扩展到多维情形：$x_{k+1}=x_k-H_f^{-1}(x_k)\nabla f(x_k)$
+    \item 令 $s_k=-H_f^{-1}(x_k)\nabla f(x_k)$，可以通过求解线性方程组 $H_f(x_k)s_k=-\nabla f(x_k)$ 得到 $s_k$，避免对海森矩阵求逆。
+    \item 评价：
+    \begin{subdashlist}
+      \item 由于利用目标函数二阶导数的信息，牛顿法收敛性能好于最速下降法。
+      \item 海森矩阵求值和求解线性方程组增加了时间复杂度。
+      \item 若优化目标函数有连续的二阶导数，则海森矩阵是对称的，并且在最小值附近正定。则线性方程组 $H_f(x_k)s_k=-\nabla f(x_k)$ 可以用乔列斯基分解法或迭代解法求解。
+      \item 牛顿法对初值的选取较为敏感，初始点距离问题最优解很近时才收敛。
+    \end{subdashlist}
+  \end{dashlist}
+\end{numlist}
+
+\lecture{Lecture 14\textbackslash15 算法设计思想}
+\begin{numlist}
+  \item 动态规划
+  \begin{dashlist}
+    \item 思想：动态规划将原始问题分解为若干子问题，并基于子问题的解构建原始问题的解。
+    \item 特点：
+    \begin{subdashlist}
+      \item 动态规划中各个子问题是相互有关系的，动态规划不仅考虑当前状态，还要考虑其对后续操作的影响，因此可以获得全局最优解。
+      \item 采用动态规划方法，该问题的最优解应能分解出最优子结构，并满足无后效性条件，未来状态只取决于当前状态和决策。
+    \end{subdashlist}
+    \item 步骤：
+    \begin{subdashlist}
+      \item 划分阶段：将原问题划分为相互联系有顺序的几个环节；
+      \item 状态：描述当前阶段的进展情况；
+      \item 决策：从某阶段的一个状态出发演变到下一个阶段某状态的选择。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 搜索算法——回溯法
+  \begin{dashlist}
+    \item 思想：解空间呈现树结构，若某分支解是无希望的，停止对后续分支搜索。
+    \item 可以看作对解空间状态树的深度优先搜索。
+  \end{dashlist}
+  \item 搜索算法——分支定界法
+  \begin{dashlist}
+    \item 思想：在搜索解空间的过程中考虑某个分支是否有希望成为完整最优解。
+    \item 步骤：对于每个结点代表的部分解，计算出通过这个部分解能够扩展出可行解的最佳边界，利用最佳边界确定对各分支的扩展和遍历顺序。
+    \item 可以看作对解空间树的广度优先搜索。
+  \end{dashlist}
+  \item 随机算法：主动引入随机性以更高效地解决问题
+  \begin{dashlist}
+    \item 舍伍德算法（Sherwood 算法）
+    \begin{subdashlist}
+      \item 快速排序的效率与划分元素的选择有关，最好 \bigO{n\log n}，最坏 \bigO{n^2}。
+      \item 随机选择划分元素，增加一个较小的额外开销，使得快排算法时间复杂度与序列特性无关。
+    \end{subdashlist}
+    \item 蒙特卡洛算法（Monte Carlo）
+    \begin{subdashlist}
+      \item 将计算问题转化为随机形式，采用统计抽样方式求解。
+    \end{subdashlist}
+  \end{dashlist}
+  \item 算法设计思想小结
+\end{numlist}
+
+\begin{center}\scriptsize
+\begin{longtable}{L{2.0cm}L{8.2cm}L{4.2cm}}
+\toprule
+\rowcolor{TableHead} 设计思想 & 核心思路 & 例子 \\
+\midrule
+蛮力法 & 思路直接、实现简单；对小规模问题经济；效率通常较低，可作基准方案 & 字符串匹配的蛮力法，参考教材中最大公因子、元素查找等例子 \\
+\midrule
+分治法 & Divide$\to$分解为同类子问题；Conquer$\to$小到能解就直接解；Combine$\to$合并子解得原解 & 二叉树遍历（前序、中序、后序）；快速排序 \\
+\midrule
+减治法 & 将问题规模按某种方式“减少”后求解，每次都减小问题的规模，一般只处理子问题的一个 & 选择排序；折半查找/二分查找；黄金分割法 \\
+\midrule
+变治法 & 把“难问题”转换成“已有解法的问题”，且转换的复杂度不高于求解目标问题的复杂度 & 线性表：先排序再折半查找；线性方程组求解：高斯消去（方阵$\to$上三角）；LU 分解（方阵$\to$上三角+下三角） \\
+\midrule
+贪心算法 & 每步做局部优化；某些情形可得到全局最优；易设计实现、效率高、应用广 & Huffman 编码 / 最优合并问题；最小生成树：Prim 算法；Kruskal 算法 \\
+\midrule
+动态规划 & 将原始问题分解为若干子问题，并基于子问题构建原始问题的解，其中各个子问题相互有关系，可以获得全局最优解。 & 背包问题；全源最短路径 Floyd 算法 \\
+\midrule
+回溯法 & 等效于对解空间树的深度优先搜索；遇到冲突/不可能则停止该分支并回溯到其他分支 & 全排列问题；八皇后问题： \\
+\midrule
+分支定界法 & 等效于对解空间树的广度优先搜索；通过记录当前部分解的下界等信息进行剪枝/改进 & 分配问题 \\
+\midrule
+随机算法 & 利用随机性提升期望性能/避免最坏情况； & Sherwood 算法：随机快速排序；Monte Carlo 方法 \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\end{document}
